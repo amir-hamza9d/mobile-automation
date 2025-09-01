@@ -1,0 +1,91 @@
+# Calculator App Profile
+
+app_info:
+  name: "Calculator"
+  type: "native"
+  platforms:
+    android:
+      package: "com.android.calculator2"
+      activity: "com.android.calculator2.Calculator"
+    ios:
+      bundle_id: "com.apple.calculator"
+
+# App-specific element mappings
+elements:
+  android:
+    numbers:
+      "0": "com.android.calculator2:id/digit_0"
+      "1": "com.android.calculator2:id/digit_1"
+      "2": "com.android.calculator2:id/digit_2"
+      "3": "com.android.calculator2:id/digit_3"
+      "4": "com.android.calculator2:id/digit_4"
+      "5": "com.android.calculator2:id/digit_5"
+      "6": "com.android.calculator2:id/digit_6"
+      "7": "com.android.calculator2:id/digit_7"
+      "8": "com.android.calculator2:id/digit_8"
+      "9": "com.android.calculator2:id/digit_9"
+    
+    operators:
+      "plus": "com.android.calculator2:id/op_add"
+      "minus": "com.android.calculator2:id/op_sub"
+      "multiply": "com.android.calculator2:id/op_mul"
+      "divide": "com.android.calculator2:id/op_div"
+      "equals": "com.android.calculator2:id/eq"
+      "clear": "com.android.calculator2:id/clr"
+    
+    display:
+      "result": "com.android.calculator2:id/result"
+      "formula": "com.android.calculator2:id/formula"
+  
+  ios:
+    numbers:
+      "0": "//XCUIElementTypeButton[@name='0']"
+      "1": "//XCUIElementTypeButton[@name='1']"
+      "2": "//XCUIElementTypeButton[@name='2']"
+      "3": "//XCUIElementTypeButton[@name='3']"
+      "4": "//XCUIElementTypeButton[@name='4']"
+      "5": "//XCUIElementTypeButton[@name='5']"
+      "6": "//XCUIElementTypeButton[@name='6']"
+      "7": "//XCUIElementTypeButton[@name='7']"
+      "8": "//XCUIElementTypeButton[@name='8']"
+      "9": "//XCUIElementTypeButton[@name='9']"
+    
+    operators:
+      "plus": "//XCUIElementTypeButton[@name='+']"
+      "minus": "//XCUIElementTypeButton[@name='−']"
+      "multiply": "//XCUIElementTypeButton[@name='×']"
+      "divide": "//XCUIElementTypeButton[@name='÷']"
+      "equals": "//XCUIElementTypeButton[@name='=']"
+      "clear": "//XCUIElementTypeButton[@name='C']"
+    
+    display:
+      "result": "//XCUIElementTypeStaticText[@name='Result']"
+
+# Common actions for this app
+actions:
+  enter_number:
+    description: "Enter a number by tapping individual digits"
+    parameters: ["number"]
+  
+  perform_operation:
+    description: "Perform a mathematical operation"
+    parameters: ["operation", "operand1", "operand2"]
+  
+  clear_calculator:
+    description: "Clear the calculator display"
+    parameters: []
+  
+  get_result:
+    description: "Get the current result from display"
+    parameters: []
+
+# App-specific wait conditions
+wait_conditions:
+  app_loaded: 
+    element: "result"
+    timeout: 10
+  
+  calculation_complete:
+    element: "result"
+    condition: "text_changed"
+    timeout: 5

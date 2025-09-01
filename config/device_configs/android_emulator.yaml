@@ -1,0 +1,60 @@
+# Android Emulator Configuration
+
+device_info:
+  name: "Android Emulator"
+  type: "emulator"
+  platform: "android"
+
+capabilities:
+  platformName: "Android"
+  platformVersion: "11.0"
+  deviceName: "Android Emulator"
+  automationName: "UiAutomator2"
+  newCommandTimeout: 300
+  appWaitTimeout: 30000
+  androidInstallTimeout: 90000
+  
+  # Performance settings
+  skipDeviceInitialization: false
+  skipServerInstallation: false
+  skipLogcatCapture: false
+  
+  # UI settings
+  disableWindowAnimation: true
+  skipUnlock: true
+  noReset: false
+  fullReset: false
+  
+  # Network settings
+  networkSpeed: "full"
+  gpsEnabled: true
+  
+  # Additional settings
+  unicodeKeyboard: true
+  resetKeyboard: true
+  systemPort: 8200
+  chromeDriverPort: 8000
+
+# Element finding preferences for Android
+element_strategies:
+  preferred_order:
+    - "id"
+    - "accessibility_id" 
+    - "android_uiautomator"
+    - "xpath"
+    - "class_name"
+    - "ai_description"
+    - "visual_similarity"
+
+# Android-specific timeouts
+timeouts:
+  implicit_wait: 5
+  page_load: 30
+  script: 30
+  element_wait: 10
+
+# Screenshot settings
+screenshots:
+  format: "png"
+  quality: 90
+  scale: 1.0

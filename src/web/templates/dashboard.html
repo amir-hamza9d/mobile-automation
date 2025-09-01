@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mobile Automation Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .status-passed { color: #28a745; }
+        .status-failed { color: #dc3545; }
+        .status-running { color: #ffc107; }
+        .card-header { background-color: #f8f9fa; }
+        .test-log { 
+            height: 300px; 
+            overflow-y: auto; 
+            background-color: #f8f9fa; 
+            font-family: monospace; 
+            font-size: 0.9em;
+        }
+        .screenshot-thumbnail {
+            max-width: 150px;
+            max-height: 200px;
+            cursor: pointer;
+        }
+        .loading {
+            display: none;
+        }
+        .loading.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot"></i> AI Mobile Automation
+            </a>
+            <div class="navbar-nav ms-auto">
+                <span class="navbar-text" id="status-indicator">
+                    <i class="fas fa-circle text-success"></i> Connected
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Test Execution Panel -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-play"></i> Execute Test</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs" id="testTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="natural-tab" data-bs-toggle="tab" data-bs-target="#natural" type="button" role="tab">
+                                    Natural Language
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="structured-tab" data-bs-toggle="tab" data-bs-target="#structured" type="button" role="tab">
+                                    Structured
+                                </button>
+                            </li>
+                        </ul>
+                        
+                        <div class="tab-content mt-3" id="testTabContent">
+                            <!-- Natural Language Test -->
+                            <div class="tab-pane fade show active" id="natural" role="tabpanel">
+                                <form id="naturalTestForm">
+                                    <div class="mb-3">
+                                        <label for="scenarioText" class="form-label">Test Scenario</label>
+                                        <textarea class="form-control" id="scenarioText" rows="4" 
+                                                placeholder="Describe your test in natural language...&#10;Example: Open calculator app, add 5 plus 3, verify result is 8"></textarea>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label for="appPackage" class="form-label">App Package</label>
+                                            <input type="text" class="form-control" id="appPackage" 
+                                                   placeholder="com.android.calculator2" value="com.android.calculator2">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="deviceConfig" class="form-label">Device</label>
+                                            <select class="form-select" id="deviceConfig">
+                                                <option value="android_emulator">Android Emulator</option>
+                                                <option value="ios_simulator">iOS Simulator</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary mt-3">
+                                        <i class="fas fa-play"></i> Execute Test
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Structured Test -->
+                            <div class="tab-pane fade" id="structured" role="tabpanel">
+                                <form id="structuredTestForm">
+                                    <div class="mb-3">
+                                        <label for="testName" class="form-label">Test Name</label>
+                                        <input type="text" class="form-control" id="testName" placeholder="My Test">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="testSteps" class="form-label">Test Steps (JSON)</label>
+                                        <textarea class="form-control" id="testSteps" rows="6" 
+                                                placeholder='[{"action": "tap", "target": "login_button", "description": "Tap login button"}]'></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-play"></i> Execute Test
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                        
+                        <div class="loading mt-3">
+                            <div class="d-flex align-items-center">
+                                <div class="spinner-border spinner-border-sm me-2" role="status"></div>
+                                <span>Executing test...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Status Panel -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5><i class="fas fa-info-circle"></i> System Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="systemStatus">
+                            <div class="row">
+                                <div class="col-6">
+                                    <div class="text-center">
+                                        <h4 id="activeTests" class="text-primary">0</h4>
+                                        <small class="text-muted">Active Tests</small>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center">
+                                        <h4 id="connectedDevices" class="text-success">0</h4>
+                                        <small class="text-muted">Connected Devices</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <!-- Appium Control -->
+                        <div class="mb-3">
+                            <h6>Appium Server</h6>
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div>
+                                    <span id="appiumStatus" class="badge bg-secondary">Unknown</span>
+                                    <small class="text-muted ms-2" id="appiumInfo"></small>
+                                </div>
+                                <div>
+                                    <button id="startAppiumBtn" class="btn btn-sm btn-success me-1" onclick="startAppium()">
+                                        <i class="fas fa-play"></i> Start
+                                    </button>
+                                    <button id="stopAppiumBtn" class="btn btn-sm btn-danger" onclick="stopAppium()">
+                                        <i class="fas fa-stop"></i> Stop
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Emulator Control -->
+                        <div class="mb-3">
+                            <h6>Android Emulator</h6>
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <div>
+                                    <span id="emulatorStatus" class="badge bg-secondary">Unknown</span>
+                                    <small class="text-muted ms-2" id="emulatorInfo"></small>
+                                </div>
+                                <div>
+                                    <button id="startEmulatorBtn" class="btn btn-sm btn-success me-1" onclick="startEmulator()">
+                                        <i class="fas fa-play"></i> Start
+                                    </button>
+                                    <button id="stopEmulatorBtn" class="btn btn-sm btn-danger" onclick="stopEmulator()">
+                                        <i class="fas fa-stop"></i> Stop
+                                    </button>
+                                </div>
+                            </div>
+                            <select id="emulatorSelect" class="form-select form-select-sm">
+                                <option value="Pixel_7_API_34">Pixel_7_API_34 (Default)</option>
+                            </select>
+                        </div>
+
+                        <hr>
+
+                        <div id="deviceList">
+                            <h6>Connected Devices</h6>
+                            <div id="devices" class="mt-2">
+                                <p class="text-muted">No devices connected</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Test Results Panel -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5><i class="fas fa-list"></i> Test Results</h5>
+                        <button class="btn btn-sm btn-outline-secondary" onclick="refreshResults()">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped" id="resultsTable">
+                                <thead>
+                                    <tr>
+                                        <th>Test ID</th>
+                                        <th>Name</th>
+                                        <th>Status</th>
+                                        <th>Duration</th>
+                                        <th>Steps</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="resultsBody">
+                                    <tr>
+                                        <td colspan="6" class="text-center text-muted">No test results yet</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Test Details Modal -->
+    <div class="modal fade" id="testDetailsModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Test Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="testDetailsContent">
+                        <!-- Test details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Global variables
+        let testResults = [];
+        let refreshInterval;
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSystemHealth();
+            loadDevices();
+            refreshResults();
+            checkAppiumStatus();
+            checkEmulatorStatus();
+            loadEmulatorList();
+
+            // Set up auto-refresh
+            refreshInterval = setInterval(() => {
+                checkSystemHealth();
+                loadDevices();
+                checkAppiumStatus();
+                checkEmulatorStatus();
+            }, 5000);
+
+            // Set up form handlers
+            setupFormHandlers();
+        });
+        
+        function setupFormHandlers() {
+            // Natural language test form
+            document.getElementById('naturalTestForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                executeNaturalLanguageTest();
+            });
+            
+            // Structured test form
+            document.getElementById('structuredTestForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                executeStructuredTest();
+            });
+        }
+        
+        async function executeNaturalLanguageTest() {
+            const scenarioText = document.getElementById('scenarioText').value;
+            const appPackage = document.getElementById('appPackage').value;
+            const deviceConfig = document.getElementById('deviceConfig').value;
+            
+            if (!scenarioText.trim()) {
+                alert('Please enter a test scenario');
+                return;
+            }
+            
+            if (!appPackage.trim()) {
+                alert('Please enter an app package');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch('/api/test/execute', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        scenario_text: scenarioText,
+                        app_config: {
+                            platform: deviceConfig.includes('android') ? 'android' : 'ios',
+                            app_package: appPackage
+                        },
+                        device_config: deviceConfig
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showAlert('Test executed successfully!', 'success');
+                    addTestResult(result);
+                    document.getElementById('scenarioText').value = '';
+                } else {
+                    showAlert('Test execution failed: ' + result.message, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error executing test: ' + error.message, 'danger');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        async function executeStructuredTest() {
+            const testName = document.getElementById('testName').value;
+            const testStepsText = document.getElementById('testSteps').value;
+            const appPackage = document.getElementById('appPackage').value;
+            const deviceConfig = document.getElementById('deviceConfig').value;
+            
+            if (!testName.trim()) {
+                alert('Please enter a test name');
+                return;
+            }
+            
+            if (!testStepsText.trim()) {
+                alert('Please enter test steps');
+                return;
+            }
+            
+            let testSteps;
+            try {
+                testSteps = JSON.parse(testStepsText);
+            } catch (error) {
+                alert('Invalid JSON in test steps');
+                return;
+            }
+            
+            showLoading(true);
+            
+            try {
+                const response = await fetch('/api/test/execute-structured', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: testName,
+                        steps: testSteps,
+                        app_config: {
+                            platform: deviceConfig.includes('android') ? 'android' : 'ios',
+                            app_package: appPackage
+                        },
+                        device_config: deviceConfig
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showAlert('Test executed successfully!', 'success');
+                    addTestResult(result);
+                    document.getElementById('testName').value = '';
+                    document.getElementById('testSteps').value = '';
+                } else {
+                    showAlert('Test execution failed: ' + result.message, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error executing test: ' + error.message, 'danger');
+            } finally {
+                showLoading(false);
+            }
+        }
+        
+        async function checkSystemHealth() {
+            try {
+                const response = await fetch('/api/system/health');
+                const health = await response.json();
+                
+                const indicator = document.getElementById('status-indicator');
+                if (health.status === 'healthy') {
+                    indicator.innerHTML = '<i class="fas fa-circle text-success"></i> Connected';
+                    
+                    // Update system stats
+                    const frameworkStatus = health.framework_status || {};
+                    document.getElementById('activeTests').textContent = frameworkStatus.active_tests || 0;
+                    document.getElementById('connectedDevices').textContent = frameworkStatus.active_sessions || 0;
+                } else {
+                    indicator.innerHTML = '<i class="fas fa-circle text-danger"></i> Disconnected';
+                }
+            } catch (error) {
+                const indicator = document.getElementById('status-indicator');
+                indicator.innerHTML = '<i class="fas fa-circle text-danger"></i> Error';
+            }
+        }
+        
+        async function loadDevices() {
+            try {
+                const response = await fetch('/api/device/list');
+                const data = await response.json();
+                
+                const devicesContainer = document.getElementById('devices');
+                
+                if (data.devices && data.devices.length > 0) {
+                    devicesContainer.innerHTML = data.devices.map(device => `
+                        <div class="border rounded p-2 mb-2">
+                            <strong>${device.platform}</strong> - ${device.device_name || 'Unknown'}
+                            <br><small class="text-muted">Session: ${device.session_id}</small>
+                        </div>
+                    `).join('');
+                } else {
+                    devicesContainer.innerHTML = '<p class="text-muted">No devices connected</p>';
+                }
+            } catch (error) {
+                console.error('Failed to load devices:', error);
+            }
+        }
+        
+        function addTestResult(result) {
+            testResults.unshift(result);
+            updateResultsTable();
+        }
+        
+        function updateResultsTable() {
+            const tbody = document.getElementById('resultsBody');
+            
+            if (testResults.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No test results yet</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = testResults.map(result => `
+                <tr>
+                    <td><code>${result.test_id.substring(0, 8)}...</code></td>
+                    <td>${result.test_name}</td>
+                    <td><span class="status-${result.status}">${result.status.toUpperCase()}</span></td>
+                    <td>${result.duration ? result.duration.toFixed(2) + 's' : 'N/A'}</td>
+                    <td>${result.steps_passed || 0}/${result.steps_executed || 0}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" onclick="showTestDetails('${result.test_id}')">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        async function showTestDetails(testId) {
+            try {
+                const response = await fetch(`/api/test/status/${testId}`);
+                const result = await response.json();
+                
+                const content = document.getElementById('testDetailsContent');
+                content.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Test Information</h6>
+                            <p><strong>ID:</strong> ${result.test_id}</p>
+                            <p><strong>Name:</strong> ${result.test_name}</p>
+                            <p><strong>Status:</strong> <span class="status-${result.status}">${result.status.toUpperCase()}</span></p>
+                            <p><strong>Duration:</strong> ${result.duration ? result.duration.toFixed(2) + 's' : 'N/A'}</p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Execution Summary</h6>
+                            <p><strong>Steps Executed:</strong> ${result.steps_executed || 0}</p>
+                            <p><strong>Steps Passed:</strong> ${result.steps_passed || 0}</p>
+                            <p><strong>Steps Failed:</strong> ${result.steps_failed || 0}</p>
+                            ${result.error_message ? `<p><strong>Error:</strong> <span class="text-danger">${result.error_message}</span></p>` : ''}
+                        </div>
+                    </div>
+                    ${result.screenshots && result.screenshots.length > 0 ? `
+                        <hr>
+                        <h6>Screenshots</h6>
+                        <div class="row">
+                            ${result.screenshots.map(screenshot => `
+                                <div class="col-md-3 mb-2">
+                                    <img src="${screenshot}" class="img-fluid screenshot-thumbnail" onclick="window.open('${screenshot}', '_blank')">
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                `;
+                
+                const modal = new bootstrap.Modal(document.getElementById('testDetailsModal'));
+                modal.show();
+            } catch (error) {
+                showAlert('Failed to load test details: ' + error.message, 'danger');
+            }
+        }
+        
+        function refreshResults() {
+            // In a real implementation, this would fetch results from the server
+            updateResultsTable();
+        }
+        
+        function showLoading(show) {
+            const loading = document.querySelector('.loading');
+            if (show) {
+                loading.classList.add('show');
+            } else {
+                loading.classList.remove('show');
+            }
+        }
+        
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+
+            document.body.insertBefore(alertDiv, document.body.firstChild);
+
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 5000);
+        }
+
+        // Appium Control Functions
+        async function checkAppiumStatus() {
+            try {
+                const response = await fetch('/api/appium/status');
+                const data = await response.json();
+
+                const statusBadge = document.getElementById('appiumStatus');
+                const infoText = document.getElementById('appiumInfo');
+                const startBtn = document.getElementById('startAppiumBtn');
+                const stopBtn = document.getElementById('stopAppiumBtn');
+
+                if (data.running && data.responding) {
+                    statusBadge.className = 'badge bg-success';
+                    statusBadge.textContent = 'Running';
+                    infoText.textContent = `Port: ${data.port}`;
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                } else if (data.running && !data.responding) {
+                    statusBadge.className = 'badge bg-warning';
+                    statusBadge.textContent = 'Starting...';
+                    infoText.textContent = 'Server starting up';
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                } else {
+                    statusBadge.className = 'badge bg-danger';
+                    statusBadge.textContent = 'Stopped';
+                    infoText.textContent = 'Not running';
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                }
+            } catch (error) {
+                console.error('Failed to check Appium status:', error);
+            }
+        }
+
+        async function startAppium() {
+            try {
+                const startBtn = document.getElementById('startAppiumBtn');
+                startBtn.disabled = true;
+                startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting...';
+
+                const response = await fetch('/api/appium/start', { method: 'POST' });
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert(data.message, 'success');
+                } else {
+                    showAlert(data.message, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error starting Appium: ' + error.message, 'danger');
+            } finally {
+                const startBtn = document.getElementById('startAppiumBtn');
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+                setTimeout(checkAppiumStatus, 2000); // Check status after 2 seconds
+            }
+        }
+
+        async function stopAppium() {
+            try {
+                const stopBtn = document.getElementById('stopAppiumBtn');
+                stopBtn.disabled = true;
+                stopBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Stopping...';
+
+                const response = await fetch('/api/appium/stop', { method: 'POST' });
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert(data.message, 'success');
+                } else {
+                    showAlert(data.message, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error stopping Appium: ' + error.message, 'danger');
+            } finally {
+                const stopBtn = document.getElementById('stopAppiumBtn');
+                stopBtn.innerHTML = '<i class="fas fa-stop"></i> Stop';
+                setTimeout(checkAppiumStatus, 2000); // Check status after 2 seconds
+            }
+        }
+
+        // Emulator Control Functions
+        async function checkEmulatorStatus() {
+            try {
+                const response = await fetch('/api/emulator/status');
+                const data = await response.json();
+
+                const statusBadge = document.getElementById('emulatorStatus');
+                const infoText = document.getElementById('emulatorInfo');
+                const startBtn = document.getElementById('startEmulatorBtn');
+                const stopBtn = document.getElementById('stopEmulatorBtn');
+
+                if (data.running && data.connected_devices.length > 0) {
+                    statusBadge.className = 'badge bg-success';
+                    statusBadge.textContent = 'Running';
+                    infoText.textContent = `Devices: ${data.connected_devices.join(', ')}`;
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                } else if (data.running) {
+                    statusBadge.className = 'badge bg-warning';
+                    statusBadge.textContent = 'Starting...';
+                    infoText.textContent = 'Emulator booting up';
+                    startBtn.disabled = true;
+                    stopBtn.disabled = false;
+                } else {
+                    statusBadge.className = 'badge bg-danger';
+                    statusBadge.textContent = 'Stopped';
+                    infoText.textContent = 'Not running';
+                    startBtn.disabled = false;
+                    stopBtn.disabled = true;
+                }
+            } catch (error) {
+                console.error('Failed to check emulator status:', error);
+            }
+        }
+
+        async function loadEmulatorList() {
+            try {
+                const response = await fetch('/api/emulator/list');
+                const data = await response.json();
+
+                const select = document.getElementById('emulatorSelect');
+
+                if (response.ok && data.emulators && data.emulators.length > 0) {
+                    select.innerHTML = data.emulators.map(emulator =>
+                        `<option value="${emulator}">${emulator}</option>`
+                    ).join('');
+                } else {
+                    select.innerHTML = '<option value="Pixel_7_API_34">Pixel_7_API_34 (Default)</option>';
+                }
+            } catch (error) {
+                console.error('Failed to load emulator list:', error);
+            }
+        }
+
+        async function startEmulator() {
+            try {
+                const startBtn = document.getElementById('startEmulatorBtn');
+                const emulatorSelect = document.getElementById('emulatorSelect');
+                const selectedEmulator = emulatorSelect.value;
+
+                startBtn.disabled = true;
+                startBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Starting...';
+
+                const response = await fetch('/api/emulator/start', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ emulator_name: selectedEmulator })
+                });
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert(data.message, 'success');
+                } else {
+                    showAlert(data.message, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error starting emulator: ' + error.message, 'danger');
+            } finally {
+                const startBtn = document.getElementById('startEmulatorBtn');
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Start';
+                setTimeout(checkEmulatorStatus, 3000); // Check status after 3 seconds
+            }
+        }
+
+        async function stopEmulator() {
+            try {
+                const stopBtn = document.getElementById('stopEmulatorBtn');
+                stopBtn.disabled = true;
+                stopBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Stopping...';
+
+                const response = await fetch('/api/emulator/stop', { method: 'POST' });
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert(data.message, 'success');
+                } else {
+                    showAlert(data.message, 'danger');
+                }
+            } catch (error) {
+                showAlert('Error stopping emulator: ' + error.message, 'danger');
+            } finally {
+                const stopBtn = document.getElementById('stopEmulatorBtn');
+                stopBtn.innerHTML = '<i class="fas fa-stop"></i> Stop';
+                setTimeout(checkEmulatorStatus, 2000); // Check status after 2 seconds
+            }
+        }
+    </script>
+</body>
+</html>

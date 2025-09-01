@@ -1,0 +1,94 @@
+2025-08-27 16:30:21 - INFO - {"event": "Connecting to device: android_emulator", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T11:30:21.347089Z"}
+2025-08-27 16:30:22 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:22.539715Z"}
+2025-08-27 16:30:22 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:22.545856Z"}
+2025-08-27 16:30:22 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:22.629444Z"}
+2025-08-27 16:30:22 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:22.630733Z"}
+2025-08-27 16:30:22 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:22.630950Z"}
+2025-08-27 16:30:22 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:22.632124Z"}
+2025-08-27 16:30:22 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:22.632622Z"}
+2025-08-27 16:30:22 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:22] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 16:30:22 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:22.635058Z"}
+2025-08-27 16:30:22 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:22.637067Z"}
+2025-08-27 16:30:22 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:22.637579Z"}
+2025-08-27 16:30:22 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:22] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 16:30:22 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:22] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 16:30:22 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:22] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 16:30:25 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:25.519564Z"}
+2025-08-27 16:30:25 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:25.525871Z"}
+2025-08-27 16:30:25 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:25.579374Z"}
+2025-08-27 16:30:25 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:25.580220Z"}
+2025-08-27 16:30:25 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:25.580726Z"}
+2025-08-27 16:30:25 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:25.580934Z"}
+2025-08-27 16:30:25 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:25] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 16:30:25 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:25.596574Z"}
+2025-08-27 16:30:25 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:25.597400Z"}
+2025-08-27 16:30:25 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:25.597839Z"}
+2025-08-27 16:30:25 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:25.598029Z"}
+2025-08-27 16:30:25 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:25] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 16:30:25 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:25] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 16:30:25 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:25] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 16:30:27 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:27.719512Z"}
+2025-08-27 16:30:27 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:27.721352Z"}
+2025-08-27 16:30:27 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:27.782527Z"}
+2025-08-27 16:30:27 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:27.783650Z"}
+2025-08-27 16:30:27 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:27.784303Z"}
+2025-08-27 16:30:27 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:27.784976Z"}
+2025-08-27 16:30:27 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:27.785339Z"}
+2025-08-27 16:30:27 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:27.785583Z"}
+2025-08-27 16:30:27 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:27] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 16:30:27 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:27.787754Z"}
+2025-08-27 16:30:27 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:27.788226Z"}
+2025-08-27 16:30:27 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:27] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 16:30:27 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:27] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 16:30:27 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:27] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 16:30:30 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:30.552500Z"}
+2025-08-27 16:30:30 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:30.555831Z"}
+2025-08-27 16:30:30 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:30.612260Z"}
+2025-08-27 16:30:30 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:30.613166Z"}
+2025-08-27 16:30:30 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:30.613757Z"}
+2025-08-27 16:30:30 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:30.613949Z"}
+2025-08-27 16:30:30 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:30] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 16:30:30 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:30.617060Z"}
+2025-08-27 16:30:30 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:30.618406Z"}
+2025-08-27 16:30:30 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:30.619010Z"}
+2025-08-27 16:30:30 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:30.619198Z"}
+2025-08-27 16:30:30 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:30] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 16:30:30 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:30] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 16:30:30 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:30] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 16:30:32 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:32.533512Z"}
+2025-08-27 16:30:32 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:32.541620Z"}
+2025-08-27 16:30:32 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:32.650948Z"}
+2025-08-27 16:30:32 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:32.652353Z"}
+2025-08-27 16:30:32 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:32.653766Z"}
+2025-08-27 16:30:32 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:32.654539Z"}
+2025-08-27 16:30:32 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:32] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 16:30:32 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:32.659059Z"}
+2025-08-27 16:30:32 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:32.660353Z"}
+2025-08-27 16:30:32 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:32.661252Z"}
+2025-08-27 16:30:32 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:32.661681Z"}
+2025-08-27 16:30:32 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:32] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 16:30:32 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:32] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 16:30:32 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:32] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 16:30:33 - INFO - {"event": "Device connected successfully. Session ID: b0f8ccde-03f9-47ac-a74d-ccca806db354", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T11:30:33.235094Z"}
+2025-08-27 16:30:33 - INFO - {"event": "Connected to device: b0f8ccde-03f9-47ac-a74d-ccca806db354", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:33.235851Z"}
+2025-08-27 16:30:33 - INFO - {"event": "Executing step: verify_text - open the app. verify splash screen is displayed. wait for 'test Ad'. close 'test Ad' if displayed. wait for splash screen to disappear.", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:33.898465Z"}
+2025-08-27 16:30:33 - WARNING - {"event": "Unknown locator strategy: ai_description", "logger": "action_engine", "level": "warning", "timestamp": "2025-08-27T11:30:33.947531Z"}
+2025-08-27 16:30:33 - WARNING - {"event": "Unknown locator strategy: visual_similarity", "logger": "action_engine", "level": "warning", "timestamp": "2025-08-27T11:30:33.947915Z"}
+2025-08-27 16:30:33 - ERROR - {"event": "Element not found for text retrieval: ", "logger": "action_engine", "level": "error", "timestamp": "2025-08-27T11:30:33.948131Z"}
+2025-08-27 16:30:33 - ERROR - {"test_id": "bfe36cc1-9cf8-48e4-b831-8d0f8081de86", "test_name": "Natural Language Test - 20250827_163021", "step_number": 0, "assertion_type": "text_contains", "expected": "", "actual": null, "passed": false, "description": "open the app. verify splash screen is displayed. wait for 'test Ad'. close 'test Ad' if displayed. wait for splash screen to disappear.", "event": "Assertion failed", "logger": "test_execution", "level": "error", "timestamp": "2025-08-27T11:30:33.948379Z"}
+2025-08-27 16:30:34 - ERROR - {"test_id": "bfe36cc1-9cf8-48e4-b831-8d0f8081de86", "test_name": "Natural Language Test - 20250827_163021", "step_number": 0, "error_type": "Exception", "error_message": "Step 1 failed: open the app. verify splash screen is displayed. wait for 'test Ad'. close 'test Ad' if displayed. wait for splash screen to disappear.", "context": {"step": {"action": "verify_text", "target": "", "value": "", "description": "open the app. verify splash screen is displayed. wait for 'test Ad'. close 'test Ad' if displayed. wait for splash screen to disappear.", "step_number": 1}, "step_number": 1}, "event": "Test step failed", "logger": "test_execution", "level": "error", "timestamp": "2025-08-27T11:30:34.353938Z"}
+2025-08-27 16:30:35 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:35.397960Z"}
+2025-08-27 16:30:35 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T11:30:35.402413Z"}
+2025-08-27 16:30:35 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:35.484535Z"}
+2025-08-27 16:30:35 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T11:30:35.487349Z"}
+2025-08-27 16:30:35 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:35.490809Z"}
+2025-08-27 16:30:35 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:35.491451Z"}
+2025-08-27 16:30:35 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:35.492091Z"}
+2025-08-27 16:30:35 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:35.492361Z"}
+2025-08-27 16:30:35 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:35] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 16:30:35 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T11:30:35.494052Z"}
+2025-08-27 16:30:35 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T11:30:35.494725Z"}
+2025-08-27 16:30:35 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:35] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 16:30:35 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:35] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 16:30:35 - INFO - 127.0.0.1 - - [27/Aug/2025 16:30:35] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 16:30:35 - INFO - {"event": "Device disconnected successfully. Session ID: b0f8ccde-03f9-47ac-a74d-ccca806db354", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T11:30:35.673973Z"}

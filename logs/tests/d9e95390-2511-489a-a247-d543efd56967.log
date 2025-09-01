@@ -1,0 +1,38 @@
+2025-08-27 14:58:07 - INFO - {"event": "Connecting to device: android_emulator", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T09:58:07.929537Z"}
+2025-08-27 14:58:08 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T09:58:08.527107Z"}
+2025-08-27 14:58:08 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T09:58:08.530365Z"}
+2025-08-27 14:58:08 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T09:58:08.596513Z"}
+2025-08-27 14:58:08 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:08.597863Z"}
+2025-08-27 14:58:08 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:08.603663Z"}
+2025-08-27 14:58:08 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:58:08.604167Z"}
+2025-08-27 14:58:08 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:08] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 14:58:08 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T09:58:08.609414Z"}
+2025-08-27 14:58:08 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:08.613239Z"}
+2025-08-27 14:58:08 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:08.615292Z"}
+2025-08-27 14:58:08 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:58:08.615957Z"}
+2025-08-27 14:58:08 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:08] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 14:58:08 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:08] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 14:58:08 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:08] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 14:58:12 - INFO - {"event": "Device connected successfully. Session ID: c11455e5-78ed-41f9-9c0e-152b2481348a", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T09:58:12.740249Z"}
+2025-08-27 14:58:12 - INFO - {"event": "Connected to device: c11455e5-78ed-41f9-9c0e-152b2481348a", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:58:12.740732Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T09:58:13.538122Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T09:58:13.539152Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Executing step: verify_text - open the pdf reader app. verify splash screen is displayed and wait for splash screen to disappear.", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:58:13.595002Z"}
+2025-08-27 14:58:13 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T09:58:13.595649Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:13.598826Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:13.599890Z"}
+2025-08-27 14:58:13 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:58:13.600353Z"}
+2025-08-27 14:58:13 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:13] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 14:58:13 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T09:58:13.605551Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:13.608260Z"}
+2025-08-27 14:58:13 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:58:13.609307Z"}
+2025-08-27 14:58:13 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:58:13.609786Z"}
+2025-08-27 14:58:13 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:13] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 14:58:13 - WARNING - {"event": "Unknown locator strategy: ai_description", "logger": "action_engine", "level": "warning", "timestamp": "2025-08-27T09:58:13.626401Z"}
+2025-08-27 14:58:13 - WARNING - {"event": "Unknown locator strategy: visual_similarity", "logger": "action_engine", "level": "warning", "timestamp": "2025-08-27T09:58:13.626942Z"}
+2025-08-27 14:58:13 - ERROR - {"event": "Element not found for text retrieval: ", "logger": "action_engine", "level": "error", "timestamp": "2025-08-27T09:58:13.627352Z"}
+2025-08-27 14:58:13 - ERROR - {"test_id": "d9e95390-2511-489a-a247-d543efd56967", "test_name": "Natural Language Test - 20250827_145807", "step_number": 0, "assertion_type": "text_contains", "expected": "", "actual": null, "passed": false, "description": "open the pdf reader app. verify splash screen is displayed and wait for splash screen to disappear.", "event": "Assertion failed", "logger": "test_execution", "level": "error", "timestamp": "2025-08-27T09:58:13.627797Z"}
+2025-08-27 14:58:13 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:13] "GET /api/emulator/status HTTP/1.1" 200 -
+2025-08-27 14:58:13 - INFO - 127.0.0.1 - - [27/Aug/2025 14:58:13] "GET /api/appium/status HTTP/1.1" 200 -
+2025-08-27 14:58:13 - ERROR - {"test_id": "d9e95390-2511-489a-a247-d543efd56967", "test_name": "Natural Language Test - 20250827_145807", "step_number": 0, "error_type": "Exception", "error_message": "Step 1 failed: open the pdf reader app. verify splash screen is displayed and wait for splash screen to disappear.", "context": {"step": {"action": "verify_text", "target": "", "value": "", "description": "open the pdf reader app. verify splash screen is displayed and wait for splash screen to disappear.", "step_number": 1}, "step_number": 1}, "event": "Test step failed", "logger": "test_execution", "level": "error", "timestamp": "2025-08-27T09:58:13.971900Z"}
+2025-08-27 14:58:14 - INFO - {"event": "Device disconnected successfully. Session ID: c11455e5-78ed-41f9-9c0e-152b2481348a", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T09:58:14.915488Z"}

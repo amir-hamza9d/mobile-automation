@@ -1,0 +1,15 @@
+{
+  "test_id": "c9639c72-fb76-4d39-b102-94946502f79f",
+  "timestamp": "2025-08-27T11:29:30.560196+00:00",
+  "result": {
+    "status": "failed",
+    "duration": 0.30736517906188965,
+    "steps_executed": 0,
+    "steps_passed": 0,
+    "steps_failed": 1,
+    "screenshots": [],
+    "error_message": "Test execution error: Message: An unknown server-side error occurred while processing the command. Original error: Unable to resolve the launchable activity of 'com.android.calculator2'. Original error: No activity found\nStacktrace:\nUnknownError: An unknown server-side error occurred while processing the command. Original error: Unable to resolve the launchable activity of 'com.android.calculator2'. Original error: No activity found\n    at getResponseForW3CError (/home/ubuntu/.nvm/versions/node/v20.19.2/lib/node_modules/appium/node_modules/@appium/base-driver/lib/protocol/errors.js:1143:9)\n    at asyncHandler (/home/ubuntu/.nvm/versions/node/v20.19.2/lib/node_modules/appium/node_modules/@appium/base-driver/lib/protocol/protocol.js:487:57)",
+    "session_id": null
+  },
+  "framework_version": "1.0.0"
+}

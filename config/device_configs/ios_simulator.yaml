@@ -1,0 +1,60 @@
+# iOS Simulator Configuration
+
+device_info:
+  name: "iPhone Simulator"
+  type: "simulator"
+  platform: "ios"
+
+capabilities:
+  platformName: "iOS"
+  platformVersion: "15.0"
+  deviceName: "iPhone 13"
+  automationName: "XCUITest"
+  newCommandTimeout: 300
+  appWaitTimeout: 30000
+  
+  # Performance settings
+  skipDeviceInitialization: false
+  resetOnSessionStartOnly: false
+  shouldUseSingletonTestManager: false
+  
+  # UI settings
+  useNewWDA: false
+  usePrebuiltWDA: true
+  wdaStartupRetries: 4
+  wdaStartupRetryInterval: 20000
+  
+  # Additional settings
+  connectHardwareKeyboard: false
+  calendarAccessAuthorized: true
+  cameraAccessAuthorized: true
+  locationServicesAuthorized: true
+  
+  # WebDriverAgent settings
+  wdaLocalPort: 8100
+  mjpegServerPort: 9100
+
+# Element finding preferences for iOS
+element_strategies:
+  preferred_order:
+    - "accessibility_id"
+    - "id"
+    - "ios_predicate"
+    - "ios_class_chain"
+    - "xpath"
+    - "class_name"
+    - "ai_description"
+    - "visual_similarity"
+
+# iOS-specific timeouts
+timeouts:
+  implicit_wait: 5
+  page_load: 30
+  script: 30
+  element_wait: 10
+
+# Screenshot settings
+screenshots:
+  format: "png"
+  quality: 90
+  scale: 1.0

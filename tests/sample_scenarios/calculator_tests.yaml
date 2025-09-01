@@ -1,0 +1,75 @@
+# Sample Calculator Test Scenarios
+
+scenarios:
+  - name: "Basic Addition Test"
+    description: "Test basic addition functionality"
+    type: "natural_language"
+    content: |
+      1. Open the calculator app
+      2. Clear any existing calculations
+      3. Tap the number 5
+      4. Tap the plus button
+      5. Tap the number 3
+      6. Tap the equals button
+      7. Verify the result shows 8
+    
+    expected_result: "8"
+    app_profile: "calculator"
+    
+  - name: "Complex Calculation Test"
+    description: "Test multiple operations"
+    type: "natural_language"
+    content: |
+      1. Open calculator
+      2. Enter 10
+      3. Multiply by 2
+      4. Add 5
+      5. Subtract 3
+      6. Verify result is 22
+    
+    expected_result: "22"
+    app_profile: "calculator"
+    
+  - name: "Structured Addition Test"
+    description: "Structured test for addition"
+    type: "structured"
+    steps:
+      - action: "launch_app"
+        target: "calculator"
+        description: "Launch calculator app"
+        
+      - action: "tap"
+        target: "clear"
+        description: "Clear calculator"
+        
+      - action: "tap"
+        target: "numbers.7"
+        description: "Tap number 7"
+        
+      - action: "tap"
+        target: "operators.plus"
+        description: "Tap plus operator"
+        
+      - action: "tap"
+        target: "numbers.4"
+        description: "Tap number 4"
+        
+      - action: "tap"
+        target: "operators.equals"
+        description: "Tap equals"
+        
+      - action: "verify_text"
+        target: "display.result"
+        expected: "11"
+        description: "Verify result is 11"
+    
+    app_profile: "calculator"
+    
+  - name: "Division Test"
+    description: "Test division operation"
+    type: "natural_language"
+    content: |
+      Open calculator, divide 20 by 4, and verify the result is 5
+    
+    expected_result: "5"
+    app_profile: "calculator"

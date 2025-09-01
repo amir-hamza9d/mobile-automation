@@ -1,0 +1,18 @@
+{
+  "test_id": "bfe36cc1-9cf8-48e4-b831-8d0f8081de86",
+  "timestamp": "2025-08-27T11:30:35.674468+00:00",
+  "result": {
+    "status": "failed",
+    "duration": 13.012783288955688,
+    "steps_executed": 1,
+    "steps_passed": 0,
+    "steps_failed": 1,
+    "screenshots": [
+      "screenshots/bfe36cc1-9cf8-48e4-b831-8d0f8081de86/bfe36cc1-9cf8-48e4-b831-8d0f8081de86_step001_verify_text_20250827_163033.png",
+      "screenshots/bfe36cc1-9cf8-48e4-b831-8d0f8081de86/bfe36cc1-9cf8-48e4-b831-8d0f8081de86_step001_error_20250827_163033.png"
+    ],
+    "error_message": "Step 1 failed: open the app. verify splash screen is displayed. wait for 'test Ad'. close 'test Ad' if displayed. wait for splash screen to disappear.",
+    "session_id": "b0f8ccde-03f9-47ac-a74d-ccca806db354"
+  },
+  "framework_version": "1.0.0"
+}

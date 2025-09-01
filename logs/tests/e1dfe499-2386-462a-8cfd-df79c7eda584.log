@@ -1,0 +1,22 @@
+2025-08-27 14:42:24 - INFO - {"event": "Connecting to device: android_emulator", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T09:42:24.038649Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T09:42:26.512142Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Tesseract OCR initialized successfully", "logger": "vision_processor", "level": "info", "timestamp": "2025-08-27T09:42:26.515854Z"}
+2025-08-27 14:42:26 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T09:42:26.576693Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:42:26.577277Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:42:26.577609Z"}
+2025-08-27 14:42:26 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:42:26.577773Z"}
+2025-08-27 14:42:26 - INFO - 127.0.0.1 - - [27/Aug/2025 14:42:26] "GET /api/device/list HTTP/1.1" 200 -
+2025-08-27 14:42:26 - INFO - {"event": "AI client initialized for decision making", "logger": "decision_engine", "level": "info", "timestamp": "2025-08-27T09:42:26.578951Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Learning database initialized", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:42:26.579817Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Loaded 0 pattern groups", "logger": "learning_module", "level": "info", "timestamp": "2025-08-27T09:42:26.580264Z"}
+2025-08-27 14:42:26 - INFO - {"event": "AI Test Executor initialized", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:42:26.580671Z"}
+2025-08-27 14:42:26 - INFO - 127.0.0.1 - - [27/Aug/2025 14:42:26] "GET /api/system/health HTTP/1.1" 200 -
+2025-08-27 14:42:26 - INFO - {"event": "Device connected successfully. Session ID: 4b60ba3d-412c-4212-a597-049486c13ef4", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T09:42:26.881908Z"}
+2025-08-27 14:42:26 - INFO - {"event": "Connected to device: 4b60ba3d-412c-4212-a597-049486c13ef4", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:42:26.882286Z"}
+2025-08-27 14:42:27 - INFO - {"event": "Executing step: verify_text - Open the PDF reader app and verify it loads successfully", "logger": "test_executor", "level": "info", "timestamp": "2025-08-27T09:42:27.338855Z"}
+2025-08-27 14:42:27 - WARNING - {"event": "Unknown locator strategy: ai_description", "logger": "action_engine", "level": "warning", "timestamp": "2025-08-27T09:42:27.373516Z"}
+2025-08-27 14:42:27 - WARNING - {"event": "Unknown locator strategy: visual_similarity", "logger": "action_engine", "level": "warning", "timestamp": "2025-08-27T09:42:27.373928Z"}
+2025-08-27 14:42:27 - ERROR - {"event": "Element not found for text retrieval: ", "logger": "action_engine", "level": "error", "timestamp": "2025-08-27T09:42:27.374170Z"}
+2025-08-27 14:42:27 - ERROR - {"test_id": "e1dfe499-2386-462a-8cfd-df79c7eda584", "test_name": "Natural Language Test - 20250827_144224", "step_number": 0, "assertion_type": "text_contains", "expected": "", "actual": null, "passed": false, "description": "Open the PDF reader app and verify it loads successfully", "event": "Assertion failed", "logger": "test_execution", "level": "error", "timestamp": "2025-08-27T09:42:27.374501Z"}
+2025-08-27 14:42:27 - ERROR - {"test_id": "e1dfe499-2386-462a-8cfd-df79c7eda584", "test_name": "Natural Language Test - 20250827_144224", "step_number": 0, "error_type": "Exception", "error_message": "Step 1 failed: Open the PDF reader app and verify it loads successfully", "context": {"step": {"action": "verify_text", "target": "", "value": "", "description": "Open the PDF reader app and verify it loads successfully", "step_number": 1}, "step_number": 1}, "event": "Test step failed", "logger": "test_execution", "level": "error", "timestamp": "2025-08-27T09:42:27.740478Z"}
+2025-08-27 14:42:28 - INFO - {"event": "Device disconnected successfully. Session ID: 4b60ba3d-412c-4212-a597-049486c13ef4", "logger": "device_manager", "level": "info", "timestamp": "2025-08-27T09:42:28.125402Z"}

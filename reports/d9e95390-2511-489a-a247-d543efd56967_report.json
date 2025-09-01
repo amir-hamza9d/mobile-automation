@@ -1,0 +1,18 @@
+{
+  "test_id": "d9e95390-2511-489a-a247-d543efd56967",
+  "timestamp": "2025-08-27T09:58:14.916209+00:00",
+  "result": {
+    "status": "failed",
+    "duration": 6.044808626174927,
+    "steps_executed": 1,
+    "steps_passed": 0,
+    "steps_failed": 1,
+    "screenshots": [
+      "screenshots/d9e95390-2511-489a-a247-d543efd56967/d9e95390-2511-489a-a247-d543efd56967_step001_verify_text_20250827_145812.png",
+      "screenshots/d9e95390-2511-489a-a247-d543efd56967/d9e95390-2511-489a-a247-d543efd56967_step001_error_20250827_145813.png"
+    ],
+    "error_message": "Step 1 failed: open the pdf reader app. verify splash screen is displayed and wait for splash screen to disappear.",
+    "session_id": "c11455e5-78ed-41f9-9c0e-152b2481348a"
+  },
+  "framework_version": "1.0.0"
+}

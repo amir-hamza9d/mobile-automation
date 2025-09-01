@@ -1,0 +1,138 @@
+# AI Mobile Automation Framework Configuration
+
+# Framework Settings
+framework:
+  name: "AI Mobile Automation"
+  version: "1.0.0"
+  debug: true
+  max_retry_attempts: 3
+  default_timeout: 30
+
+# Appium Server Configuration
+appium:
+  host: "localhost"
+  port: 4723
+  command_timeout: 60
+  new_command_timeout: 300
+
+# Device Configuration
+devices:
+  android:
+    platform_name: "Android"
+    platform_version: "11.0"
+    device_name: "Android Emulator"
+    automation_name: "UiAutomator2"
+    app_wait_timeout: 30000
+    
+  ios:
+    platform_name: "iOS"
+    platform_version: "15.0"
+    device_name: "iPhone Simulator"
+    automation_name: "XCUITest"
+    app_wait_timeout: 30000
+
+# AI Configuration
+ai:
+  provider: "openai"  # openai, anthropic, local
+  model: "gpt-4"
+  max_tokens: 2000
+  temperature: 0.1
+  fallback_to_rules: true
+  
+  # OpenAI Configuration
+  openai:
+    api_key: "${OPENAI_API_KEY}"
+    organization: "${OPENAI_ORG_ID}"
+    
+  # Local model configuration (if using local models)
+  local:
+    model_path: "./models/local_model"
+    device: "cpu"  # cpu, cuda
+
+# Computer Vision Configuration
+vision:
+  ocr_engine: "tesseract"  # tesseract, cloud
+  confidence_threshold: 0.8
+  template_matching_threshold: 0.9
+  screenshot_format: "png"
+  
+  # Cloud OCR configuration
+  cloud_ocr:
+    provider: "google"  # google, aws, azure
+    api_key: "${CLOUD_OCR_API_KEY}"
+
+# Element Finding Configuration
+element_finding:
+  strategies:
+    - "id"
+    - "accessibility_id"
+    - "xpath"
+    - "class_name"
+    - "android_uiautomator"
+    - "ios_predicate"
+    - "ai_description"
+    - "visual_similarity"
+  
+  wait_timeout: 10
+  poll_frequency: 0.5
+  implicit_wait: 5
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_path: "./logs/automation.log"
+  max_file_size: "10MB"
+  backup_count: 5
+  console_output: true
+
+# Database Configuration
+database:
+  type: "sqlite"  # sqlite, postgresql
+  sqlite:
+    path: "./data/automation.db"
+  postgresql:
+    host: "localhost"
+    port: 5432
+    database: "automation"
+    username: "${DB_USERNAME}"
+    password: "${DB_PASSWORD}"
+
+# Web API Configuration
+api:
+  host: "0.0.0.0"
+  port: 5000
+  debug: true
+  cors_enabled: true
+  rate_limiting:
+    enabled: true
+    requests_per_minute: 100
+
+# Dashboard Configuration
+dashboard:
+  enabled: true
+  title: "AI Mobile Automation Dashboard"
+  refresh_interval: 5  # seconds
+  max_test_history: 100
+
+# Test Execution Configuration
+test_execution:
+  screenshot_on_step: true
+  screenshot_on_error: true
+  video_recording: false
+  parallel_execution: false
+  max_parallel_tests: 3
+  
+# Reporting Configuration
+reporting:
+  formats: ["html", "json", "xml"]
+  output_directory: "./reports"
+  include_screenshots: true
+  include_logs: true
+  retention_days: 30
+
+# Security Configuration
+security:
+  api_key_required: false
+  allowed_origins: ["*"]
+  max_request_size: "10MB"
